@@ -25,14 +25,20 @@ public class ProductController {
 
     @GetMapping("/get")
     public ResponseEntity<StandardResponse> get(){
-        List<Product> productList = productsService.getAllProducts();
-        if(productList.isEmpty()){
+        try {
+            List<Product> productList = productsService.getAllProducts();
+            if(productList.isEmpty()){
+                return new ResponseEntity<>(
+                        new StandardResponse(201,"no item found",null),
+                        HttpStatus.OK);
+            }
             return new ResponseEntity<>(
-                    new StandardResponse(201,"no item found",null),
+                    new StandardResponse(201,"success",productList),
                     HttpStatus.OK);
+        }catch (Exception ex) {
+            return new ResponseEntity<>(
+                    new StandardResponse(501,"internal sever error",null),
+                    HttpStatus.INTERNAL_SERVER_ERROR);
         }
-        return new ResponseEntity<>(
-                new StandardResponse(201,"success",productList),
-                HttpStatus.OK);
     }
 }
