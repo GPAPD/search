@@ -4,14 +4,6 @@ target/
 !**/src/main/**/target/
 !**/src/test/**/target/
 
-# Environment variables / Secrets
-.env
-env
-.env.*
-!.env.example
-*.pem
-*.key
-
 ### STS ###
 .apt_generated
 .classpath
