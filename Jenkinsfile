@@ -27,13 +27,13 @@ pipeline {
         stage('Build and Test') {
             steps {
                 withCredentials([
-                    string(credentialsId: 'db-host', variable: 'DB_HOST'),
-                    string(credentialsId: 'db-port', variable: 'DB_PORT'),
-                    string(credentialsId: 'db-name', variable: 'DB_NAME'),
-                    string(credentialsId: 'db-username', variable: 'DB_USERNAME'),
-                    string(credentialsId: 'db-password', variable: 'DB_PASSWORD')
+                    file(credentialsId: 'spring-env-file', variable: 'ENV_FILE')
                 ]) {
                     sh '''
+                        set -a
+                        . "$ENV_FILE"
+                        set +a
+
                         chmod +x mvnw
                         ./mvnw -B clean verify
                     '''
