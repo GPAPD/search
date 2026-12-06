@@ -26,10 +26,18 @@ pipeline {
 
         stage('Build and Test') {
             steps {
-                sh '''
-                    chmod +x mvnw
-                    ./mvnw -B clean verify
-                '''
+                withCredentials([
+                    string(credentialsId: 'db-host', variable: 'DB_HOST'),
+                    string(credentialsId: 'db-port', variable: 'DB_PORT'),
+                    string(credentialsId: 'db-name', variable: 'DB_NAME'),
+                    string(credentialsId: 'db-username', variable: 'DB_USERNAME'),
+                    string(credentialsId: 'db-password', variable: 'DB_PASSWORD')
+                ]) {
+                    sh '''
+                        chmod +x mvnw
+                        ./mvnw -B clean verify
+                    '''
+                }
             }
         }
 
