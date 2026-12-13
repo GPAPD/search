@@ -3,9 +3,7 @@ FROM eclipse-temurin:21-jre-jammy
 
 WORKDIR /app
 
-ARG JAR_FILE=app.jar
-
-COPY ${JAR_FILE} app.jar
+COPY target/*.jar app.jar
 
 EXPOSE 8081
 
